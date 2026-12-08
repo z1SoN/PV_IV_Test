@@ -1,0 +1,56 @@
+{
+  "date": "2026-10-29",
+  "transport": "USB Custom HID + WebHID",
+  "firmware": {
+    "path": "build/Debug/ADS1115_TestProject.elf",
+    "sha256": "7d7f4a54ac7517c1ebcbb7e8bfecd76652168dd1861c9d09c6a658007a5d63ce",
+    "flash_bytes": 26164,
+    "ram_bytes": 9720,
+    "cmake_debug": "pass",
+    "arm_strict_c_sources": 35,
+    "relocatable_link": "pass",
+    "hid_linked_cdc_absent": true
+  },
+  "native_hid_tests": "pass: real ST class, project interface, command parser, codec, queue lifecycle and bounds; simulated hardware",
+  "web_tests": {
+    "passed": 19,
+    "failed": 0,
+    "skipped": 0
+  },
+  "browser_ui": {
+    "status": "pass",
+    "hardware": "mock HID only",
+    "checks": [
+      "connect",
+      "sample/volts",
+      "CFG/ACK",
+      "GET/ACK",
+      "disabled slots",
+      "IndexedDB history",
+      "CSV Blob generation",
+      "physical disconnect cleanup"
+    ],
+    "nativeDownload": "Not verified: automated Chrome download canceled in sandbox",
+    "trace": {
+      "commands": [
+        "CFG,1,3,8,8,8\n",
+        "GET,2\n"
+      ],
+      "starts": 1,
+      "stops": 0
+    },
+    "pageErrors": []
+  },
+  "unchanged": [
+    "ADS1115 portable core",
+    "STM32 I2C adapter",
+    "ST-Link launch/tasks"
+  ],
+  "hardware": {
+    "flashed_this_change": false,
+    "enumeration_tested": false,
+    "real_transfer_tested": false,
+    "sample_rate_measured": false
+  },
+  "iar_final_link": "not run"
+}

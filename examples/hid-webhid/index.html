@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ADS1115 · HID 最小学习例程</title><script type="module" src="./main.js"></script></head>
+<body>
+  <h1>HID 最小学习例程</h1>
+  <p>只演示连接、Input 报告、Output 命令与 ACK；本页不保存测量记录。请先断开数据中心的设备连接。</p>
+  <button id="connect">选择并连接 HID</button>
+  <button id="get" disabled>GET：读取配置</button>
+  <label>M1 输入 <select id="mux"></select></label>
+  <button id="apply" disabled>CFG：仅开启 M1</button>
+  <p id="status">等待连接 ADS1115 Custom HID</p>
+  <pre id="sample">等待采样报告…</pre>
+  <h2>命令与 ACK</h2><pre id="log"></pre>
+</body>
+</html>

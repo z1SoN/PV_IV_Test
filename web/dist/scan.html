@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="真实硬件负载扫描：DAC 逐点设定、稳定等待、ADS1115 平均，绘制 I–V 与 P–V 曲线。">
+  <title>负载扫描 · ADS1115 Studio</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./debug.css">
+  <link rel="stylesheet" href="./scan.css">
+  <script type="module" src="./workspace.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="./"><img src="./mark.svg" width="36" height="36" alt=""><span><strong>ADS1115 Studio</strong><small>精密仪器工作台</small></span></a>
+    <nav class="sidebar-nav" aria-label="工作空间页面">
+      <a class="nav-item" href="./">
+        <span class="nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3.5 5.5h5M12.5 5.5h4M3.5 10h9M16.5 10h0M3.5 14.5h3M10.5 14.5h6"/>
+            <circle cx="10.5" cy="5.5" r="2"/>
+            <circle cx="14.5" cy="10" r="2"/>
+            <circle cx="8.5" cy="14.5" r="2"/>
+          </svg>
+        </span>
+        <span class="nav-text">设备调试</span>
+      </a>
+      <a class="nav-item active" href="./scan.html" aria-current="page">
+        <span class="nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3.5 4v12.5H16.5"/>
+            <path d="M5.5 13.5c2.2 0 3.2-6.5 5.5-6.5s2.8 4 5 4"/>
+            <circle cx="11" cy="7" r="1.5" fill="currentColor" stroke="none"/>
+          </svg>
+        </span>
+        <span class="nav-text">负载扫描</span>
+      </a>
+    </nav>
+    <div class="sidebar-device"><strong>ADS1115 Test</strong><small>STM32F411 · WebHID</small></div>
+    <button type="button" class="button primary workspace-usb" id="connect" aria-label="连接 USB 设备" title="连接 USB 设备">
+      <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M7.5 3.5v3.5m5-3.5v3.5M6 7h8v2.8a4 4 0 0 1-8 0V7zm4 6.8V17"/>
+      </svg>
+      <span class="usb-label">连接 USB 设备</span>
+    </button>
+  </aside>
+
+  <div class="workspace">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="breadcrumb">ADS1115 <span aria-hidden="true">/</span> <strong>负载扫描</strong></div>
+        <section class="connection" aria-label="设备连接状态">
+          <div class="connection-main"><span id="statusDot" class="status-dot" aria-hidden="true"></span><div><strong id="connectionTitle">等待连接设备</strong><p id="connectionDetail">选择 ADS1115 Custom HID。</p></div></div>
+          <span class="tag" id="sampleStatus">尚无采样</span>
+        </section>
+      </div>
+    </header>
+    <main id="scanPage">
+      <nav class="page-tabs" aria-label="页面切换"><a href="./">设备调试</a><a class="active" href="./scan.html" aria-current="page">负载扫描</a></nav>
+      <div class="page-heading"><div><h1>负载扫描</h1><p>逐点步进 DAC 并同步采集平均，生成实测 I–V 与 P–V 特性曲线</p></div></div>
+      <div class="scan-layout">
+        <section class="panel config-panel" aria-label="扫描连接与参数">
+          <div class="section-heading"><h2>扫描参数</h2><span class="tag">DAC8560</span></div>
+          <div class="scan-connection"><span class="status-dot" aria-hidden="true"></span><div><strong id="scanLink">尚未连接 USB</strong><p id="scanLive">等待有效电流/电压样本</p></div></div>
+          <label class="scan-auto-option">
+            <input id="scanAutoRange" type="checkbox" role="switch" aria-controls="scanModePanel" aria-describedby="scanRangeHint">
+            启用自动端点搜索与功率细扫
+          </label>
+          <div id="scanModePanel">
+            <div class="scan-settings">
+              <label id="scanMinDacField">DAC 扫描下限 / V<input id="scanMinDac" type="number" min="0" max="1.5" step="any" value="0" required></label>
+              <label><span id="scanMaxDacLabel">DAC 扫描上限 / V</span><input id="scanMaxDac" type="number" min="0" max="1.5" step="any" value="0.05" required></label>
+            </div>
+            <p class="config-hint" id="scanRangeHint">扫描范围须满足 0 ≤ 下限 &lt; 上限 ≤ 1.5 V，扫描点包含上下限。</p>
+          </div>
+          <div class="scan-group">
+            <h3>采样设置</h3>
+            <div class="scan-settings scan-sampling-settings">
+              <label><span id="scanPointsLabel">扫描点数</span><input id="scanPoints" type="number" min="2" max="101" step="1" value="41"></label>
+              <label>稳定等待 / ms<input id="scanSettle" type="number" min="10" max="5000" step="1" value="160"></label>
+              <label>每点取样数<input id="scanSamples" type="number" min="1" max="64" step="1" value="8"></label>
+              <label>取样间隔 / ms<input id="scanInterval" type="number" min="1" max="1000" step="1" value="25"></label>
+            </div>
+          </div>
+          <div class="scan-group">
+            <h3>保护退出限值</h3>
+            <div class="scan-settings">
+              <label>电流 / mA<input id="scanCurrentLimit" type="number" min="1" max="1000" step="1" value="120"></label>
+              <label>输入电压 / V<input id="scanVoltageLimit" type="number" min="0.1" max="12" step="0.001" value="2.5"></label>
+            </div>
+            <p class="config-hint">功率限值为电流与电压限值的乘积，最高 5 W。请同时设置电源自身限流。</p>
+          </div>
+          <details class="disclosure scan-supply-note">
+            <summary>接线与限流 · 初测建议 2.0 V / 100 mA</summary>
+            <p>电源正端接负载输入，负端接负载 GND。控制轨独立供电 3.3 V。DAC 扫描范围可先用 0～0.05 V。直流电源的曲线反映其 CV/CC 特性。</p>
+            <p>软件在 ADC 采样后检查保护限值。参数输入范围不代表已验证的电路额定值。</p>
+          </details>
+          <p class="config-hint">运放 EN 由调试页手动控制。扫描结束、停止或超时后请求 DAC 归零。</p>
+          <div class="pv-actions">
+            <div><button class="button primary" id="pvStart" disabled>开始实测扫描</button><button class="button secondary shutdown" id="pvStop" disabled>停止并归零</button></div>
+            <p id="pvStatus" role="status">连接 USB 设备后开始实测。</p>
+          </div>
+          <p class="config-hint"><strong id="scanLoad">负载状态待查询</strong> · <span id="scanLoadCode">DAC 设定待确认</span></p>
+        </section>
+        <section class="panel pv-panel" id="pv-demo" aria-labelledby="pvTitle">
+          <div class="section-heading"><h2 id="pvTitle">扫描结果</h2><button class="button secondary" id="pvExport" disabled>导出 CSV</button></div>
+          <p class="pv-endpoint-hint" id="scanEndpointHint">按手动范围逐点测量，展示起点电压和最后完成点的电流。</p>
+          <div class="pv-stats">
+            <div><span id="pvOpenLabel">扫描起点电压</span><strong><span id="pvOpen">—</span><small>V</small></strong><em id="pvOpenDetail">手动下限处的实测电压</em></div>
+            <div><span id="pvShortLabel">最后完成点电流</span><strong><span id="pvShort">—</span><small>A</small></strong><em id="pvShortDetail">最近完整测量的电流</em></div>
+            <div><span>最大功率 <i id="pvMetricSource">实测点</i></span><strong><span id="pvMpp">—</span><small>W</small></strong><em id="pvMppDetail">等待扫描点</em></div>
+          </div>
+          <div class="pv-charts">
+            <div class="pv-chart"><div class="section-heading"><h3><i class="ch-dot c0"></i>I–V 曲线</h3></div><div class="pv-canvas-wrap"><canvas id="pvIvChart" role="img" aria-label="实测 I–V 曲线，横轴电压 V，纵轴电流 A；下方提供逐点数据表"></canvas></div></div>
+            <div class="pv-chart"><div class="section-heading"><h3><i class="ch-dot c1"></i>P–V 曲线</h3></div><div class="pv-canvas-wrap"><canvas id="pvPvChart" role="img" aria-label="实测 P–V 曲线，横轴电压 V，纵轴功率 W；下方提供逐点数据表"></canvas></div></div>
+          </div>
+          <div class="pv-chart-caption"><span><i class="pv-mpp-dot"></i>最大功率点</span><span id="pvInspect">移动到曲线上查看同一工作点的电压、电流与功率</span></div>
+          <div class="pv-workflow">
+            <div class="pv-workflow-heading"><div class="section-heading"><strong>扫描进度</strong><span class="tag" id="pvSource">等待实测</span></div><span id="scanPlan">DAC 0～0.05 V · 41 点 · 等待 160 ms · 8 次平均 · 间隔 25 ms</span></div>
+            <ol class="pv-steps"><li data-pv-step="setting">设置 DAC</li><li data-pv-step="settling">等待稳定</li><li data-pv-step="averaging">采样平均</li><li data-pv-step="recorded">保存测量点</li></ol>
+            <div class="pv-run-details"><span>扫描点 DAC <strong id="pvDac">—</strong></span><span>当前点取样 <strong id="pvReadingCount">0 / 8</strong></span><span id="pvProgressText">0 / 41 点</span></div>
+            <progress id="pvProgress" max="41" value="0" aria-label="已记录扫描点"></progress>
+          </div>
+          <details class="disclosure pv-point-details">
+            <summary>逐点数据 <span id="pvTableSource">真实 ADC 样本</span></summary>
+            <div class="table-scroll"><table aria-label="实测扫描点"><thead><tr><th>点序号</th><th>DAC 理论值 / V</th><th>平均电压 / V</th><th>平均电流 / A</th><th>平均功率 / W</th><th>取样数</th><th>工作点</th></tr></thead><tbody id="pvRows"></tbody></table></div>
+          </details>
+          <p class="pv-model-note">I = (AIN0−AIN1) / 0.1 Ω，V = AIN2 × 4。AIN3 未参与扫描，结果未做零点和增益校准。DAC 归零时运放 EN 保持原电平，MOS 的实际状态需独立确认。</p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

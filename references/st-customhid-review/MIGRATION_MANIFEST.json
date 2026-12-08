@@ -1,0 +1,62 @@
+[
+  {
+    "path": "Core/Inc/hid_protocol.h",
+    "sha256": "d4f2754deea8d84050703ce59f9995fcc61a4e28866cde13e6542c264b3d5454"
+  },
+  {
+    "path": "Core/Src/hid_protocol.c",
+    "sha256": "9ac2422014f48c77367cb480c251d49a36c9f88cefa47b206079ef1f791fc668"
+  },
+  {
+    "path": "Core/Src/usb_telemetry.c",
+    "sha256": "e8f16d18909c4cf3043fd44ba5955043160ccbe29c98fa434ac879c530c6eaea"
+  },
+  {
+    "path": "Core/Src/measurement_control.c",
+    "sha256": "adfcbf456c702c5c27357d00f9b466a0ad4188252c0bd9264d3c295002e49152"
+  },
+  {
+    "path": "USB_DEVICE/App/usbd_customhid_if.c",
+    "sha256": "bfd09522cd61531bd3dca2f4e4e22d2182158ee2db4ef8e27ebcbe7943672b68"
+  },
+  {
+    "path": "USB_DEVICE/App/usbd_customhid_if.h",
+    "sha256": "f7dd03121ebbabdd16bc153a5bdbc01fdc544264432bd4a4b38cfb47c7ecbbb6"
+  },
+  {
+    "path": "USB_DEVICE/App/usb_device.c",
+    "sha256": "1475b641a29588277cd6acace4d6b8346acd0cdee90fd9bf9c68203bce90322b"
+  },
+  {
+    "path": "USB_DEVICE/App/usbd_desc.c",
+    "sha256": "3fcdd3475e3242740b5013f2d816ae03bf023aaa4a5f91cf829b05bd46cc9fc0"
+  },
+  {
+    "path": "USB_DEVICE/Target/usbd_conf.h",
+    "sha256": "19ecb8862b069fdcb0480ce61666fc07dac911572ef55870c6c40ab7dd88c64b"
+  },
+  {
+    "path": "USB_DEVICE/Target/usbd_conf.c",
+    "sha256": "fe3614af746b63e3d21e88280d1c0847df6178913834e1489d17c2346442b6f4"
+  },
+  {
+    "path": "Middlewares/ST/STM32_USB_Device_Library/Class/CustomHID/Src/usbd_customhid.c",
+    "sha256": "a3e127edc49f921612aa6cde0a7038529864158e3c255c36f47d08d11a556381"
+  },
+  {
+    "path": "Middlewares/ST/STM32_USB_Device_Library/Class/CustomHID/Inc/usbd_customhid.h",
+    "sha256": "3c507e0a9f85af813b94750fec56747073f0798fcf5797a56d2a0d7bfa1a37bb"
+  },
+  {
+    "path": "web/dist/hid-protocol.js",
+    "sha256": "a9e59b139ba5fd236c90e1034e220e67d989a71268e60184c57d64e86fdfede3"
+  },
+  {
+    "path": "web/dist/hid-transport.js",
+    "sha256": "4e16f82b346e36f89cb8b56df8cc8717837abed15eb48c8fb741da00729b8f54"
+  },
+  {
+    "path": "web/dist/app.js",
+    "sha256": "b42883c474928932d23f58785792705f5f731262eb8b29a11f685bb8b5dfb9e9"
+  }
+]

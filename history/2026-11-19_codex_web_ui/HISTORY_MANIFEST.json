@@ -1,0 +1,222 @@
+[
+  {
+    "path": "web/channel-config-preview.png",
+    "bytes": 156285,
+    "sha256": "86490623343765bf0c3d7a3bcdbb7d7f4ad7bf771040089dfd6bcfc909328737"
+  },
+  {
+    "path": "web/dist/chart-style.js",
+    "bytes": 982,
+    "sha256": "c27d6e9e9f2e4c29d13088f8e80c70d68410ee3ec329ca8ed9ec47b4826dc62d"
+  },
+  {
+    "path": "web/dist/dac-protocol.js",
+    "bytes": 1462,
+    "sha256": "c437277063c5dba3e9789b39a71ad155f7b7e5d97ad03da50f67400339ec2a45"
+  },
+  {
+    "path": "web/dist/debug-connection.js",
+    "bytes": 2116,
+    "sha256": "787431e5a0004537788f1c37183b574478bf21ad823a53bf26f45527715d28a1"
+  },
+  {
+    "path": "web/dist/debug-page.js",
+    "bytes": 10034,
+    "sha256": "f01cc15f028e762cb62e1c63a85e47ff1b1ced97f5a233953ef821393a3a20b5"
+  },
+  {
+    "path": "web/dist/debug-values.js",
+    "bytes": 600,
+    "sha256": "95c502694e72f7af9d970bb8ea6835daf4d33495f8f3463790f8199ff0c0b931"
+  },
+  {
+    "path": "web/dist/debug.css",
+    "bytes": 7887,
+    "sha256": "1a6b6e0b2a68ed08e347d8bced531423ddc3fc5474b4e83f7725390fb81488f9"
+  },
+  {
+    "path": "web/dist/device-session.js",
+    "bytes": 2652,
+    "sha256": "0c36e1c17a91e9e61c59eb0d4566409523098ce87fa648c3fc6aedf5cfd3832d"
+  },
+  {
+    "path": "web/dist/en-protocol.js",
+    "bytes": 539,
+    "sha256": "da4e9d7512f36a90b4e57e6268979be35ec201155551350426b9bfc8189a3a06"
+  },
+  {
+    "path": "web/dist/hardware-scan.js",
+    "bytes": 12192,
+    "sha256": "2461872824a74cbd9db672741e0d67b5e4b7fb9cb0fefd4b6736343fc6d0b3a9"
+  },
+  {
+    "path": "web/dist/hid-protocol.js",
+    "bytes": 4034,
+    "sha256": "ebb913b5074740020a2fe8a73a1f478198f15d01655a16f3963b62eab47403f2"
+  },
+  {
+    "path": "web/dist/hid-transport.js",
+    "bytes": 3546,
+    "sha256": "effc8f3fec9225cbeeb7bae9aa177cc30fd8f3df7e32c1cff098e5eb6f605806"
+  },
+  {
+    "path": "web/dist/index.html",
+    "bytes": 13779,
+    "sha256": "00e4378e0cc55fcec0e020ebbf54d3d915ceb278394118843bc48a0ab5b9a48b"
+  },
+  {
+    "path": "web/dist/load-connection.js",
+    "bytes": 5906,
+    "sha256": "74615da3a5543e8160233acc52781c580a32f7f0ec4d00e2a11c991516871268"
+  },
+  {
+    "path": "web/dist/load-protocol.js",
+    "bytes": 2033,
+    "sha256": "13c6d0d22a93eed1676de0d963f48913f7ca3172bd2f901c79a6120d7978134d"
+  },
+  {
+    "path": "web/dist/mark.svg",
+    "bytes": 275,
+    "sha256": "f78840794963b3721cac35b780b24ec1ba286c50560376bebb1ea883bd87e74b"
+  },
+  {
+    "path": "web/dist/protocol.js",
+    "bytes": 6800,
+    "sha256": "a2a2ed4a11decd9e3cf286e53e10b14dc09a6c0980acb627abeed08beb469c5b"
+  },
+  {
+    "path": "web/dist/pv-demo.js",
+    "bytes": 10317,
+    "sha256": "75c07782bbf7a5d3931fdc7fab9d061005a6b8dd33bda818cdd3233354b56148"
+  },
+  {
+    "path": "web/dist/pv-model.js",
+    "bytes": 5530,
+    "sha256": "381a055c31d48ad99f1b7aafb9b16e0613401322bc448a53776a979a798ad94f"
+  },
+  {
+    "path": "web/dist/realtime-trend.js",
+    "bytes": 7555,
+    "sha256": "a571dac0db8629efb4667bdabba9546839a0205c5e859ccffcd73f77f52ebaad"
+  },
+  {
+    "path": "web/dist/scan-page.js",
+    "bytes": 17235,
+    "sha256": "9a6988aecb52e9cc66d7fb15cfe78fcd5a134cc994df31bf3243cba0e46811d3"
+  },
+  {
+    "path": "web/dist/scan.css",
+    "bytes": 7740,
+    "sha256": "dc975dcb179cd59362002e926fa86d9f6851edc6f8ba0cd5cf79949f90996abb"
+  },
+  {
+    "path": "web/dist/scan.html",
+    "bytes": 9402,
+    "sha256": "2bb8505e9e48d471ebb5d41d4419dbdbe534434c907d532c9e4fc9b969ff65c3"
+  },
+  {
+    "path": "web/dist/style.css",
+    "bytes": 10868,
+    "sha256": "5648864a16a73bff97bcaaac4642a3d42eae487711537497647a70fd0c546e5b"
+  },
+  {
+    "path": "web/dist/ui-motion.js",
+    "bytes": 3509,
+    "sha256": "d8ad21520e60de3e38623624273a4e4f1111ce86e5cac8b16fc0417417bf11e7"
+  },
+  {
+    "path": "web/dist/wave-panel.js",
+    "bytes": 12083,
+    "sha256": "26c98cb5147283cf36908b2b4e2064d1ce229ea21c4bacd20ab3577ef65919b5"
+  },
+  {
+    "path": "web/dist/waveform.js",
+    "bytes": 4123,
+    "sha256": "7d8818536a1e576e2ab956799e0558f3fae2be687a579340441b3a49729a5143"
+  },
+  {
+    "path": "web/dist/workspace.js",
+    "bytes": 5604,
+    "sha256": "f90f5c12da39d94124e01ae0e08f66aee3c537ccb5c913ea1784cebd33325dac"
+  },
+  {
+    "path": "web/package.json",
+    "bytes": 166,
+    "sha256": "511baf7460fab630e7b86a49647123128abc1cc24cded237202aa677fbd095c4"
+  },
+  {
+    "path": "web/preview.png",
+    "bytes": 42363,
+    "sha256": "00c62e85d60fbb5fe1a1d86688ad376123019c61b03686fe91e64aba3c842636"
+  },
+  {
+    "path": "web/server.mjs",
+    "bytes": 1742,
+    "sha256": "75bff3c9b8c1976d7476dbb2a54a9eb84dcb55fad985fa846a2655f91b1feb99"
+  },
+  {
+    "path": "web/speed-preview.png",
+    "bytes": 40039,
+    "sha256": "45e2a27cd232b38106b0339b355e59b907c01f4aca81ebfabadd96b12ac38968"
+  },
+  {
+    "path": "web/tests/dac.test.mjs",
+    "bytes": 1477,
+    "sha256": "ed87aaa42cce42b21d7b73825215690b047af743cfa09d731c9a0cbf01e790f2"
+  },
+  {
+    "path": "web/tests/debug.test.mjs",
+    "bytes": 4167,
+    "sha256": "78f5bc64933ac046a312ed503e9da63b46e449178afbe90a471cb504ffc33fd0"
+  },
+  {
+    "path": "web/tests/fixed-inputs.test.mjs",
+    "bytes": 3275,
+    "sha256": "0440b335b7fd72c925904b2fc2c8fbcf50f2fd11e346b261275180f92bcfae7a"
+  },
+  {
+    "path": "web/tests/fixtures/hid-sample.bin",
+    "bytes": 64,
+    "sha256": "e09e8debd6e5215bf5e3dac7d15f187a29e319096090fdb9aceff4672c45a352"
+  },
+  {
+    "path": "web/tests/hardware-scan.test.mjs",
+    "bytes": 10907,
+    "sha256": "88f7ee77706aaa74ba5f2675bc52c7fd9973e385fde0e2b170ee087a9ef2f8fe"
+  },
+  {
+    "path": "web/tests/hid.test.mjs",
+    "bytes": 6624,
+    "sha256": "bbf82a40f3f8ff455b0e9ce2120d5d22b56df4a121c06208eaf9b3d3002e411e"
+  },
+  {
+    "path": "web/tests/load-connection.test.mjs",
+    "bytes": 4919,
+    "sha256": "f5460698e2daedc116e5656cd76037ee907823695a83cfe418582d0fe131bac1"
+  },
+  {
+    "path": "web/tests/protocol.test.mjs",
+    "bytes": 4701,
+    "sha256": "9b800f5201dea4956b35280e12f238b80e1c936dc80a1f2d9ecdda580dbec5f0"
+  },
+  {
+    "path": "web/tests/pv-model.test.mjs",
+    "bytes": 3844,
+    "sha256": "72a32295f5747acb718537cd0bc45ee319e064e83112da6c17df50f5261e0a02"
+  },
+  {
+    "path": "web/tests/realtime-trend.test.mjs",
+    "bytes": 1527,
+    "sha256": "50434a54ef2b63709059d2e8a91d6f237b4947d2e84cd563af22470be3d54e22"
+  },
+  {
+    "path": "web/tests/server.test.mjs",
+    "bytes": 3523,
+    "sha256": "d6e9317fc0ac5f40caf3d364c5a123c89aeb76b75d0c67e06755ba6705695496"
+  },
+  {
+    "path": "web/tests/waveform.test.mjs",
+    "bytes": 3099,
+    "sha256": "5a8f1a91dd481e6e2684c9d5f3ee65236c2381197451625b13074372183efb75"
+  }
+]

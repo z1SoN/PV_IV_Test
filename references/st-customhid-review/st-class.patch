@@ -1,0 +1,95 @@
+--- ST-official/Middlewares/ST/STM32_USB_Device_Library/Class/CustomHID/Src/usbd_customhid.c
++++ project/Middlewares/ST/STM32_USB_Device_Library/Class/CustomHID/Src/usbd_customhid.c
+@@ -179,7 +179,7 @@
+ 
+   CUSTOM_HID_EPIN_ADDR,                               /* bEndpointAddress: Endpoint Address (IN) */
+   0x03,                                               /* bmAttributes: Interrupt endpoint */
+-  LOBYTE(CUSTOM_HID_EPIN_SIZE),                       /* wMaxPacketSize: 2 Bytes max */
++  LOBYTE(CUSTOM_HID_EPIN_SIZE),                       /* 本项目由配置覆盖为 64 字节 */
+   HIBYTE(CUSTOM_HID_EPIN_SIZE),
+   CUSTOM_HID_FS_BINTERVAL,                            /* bInterval: Polling Interval */
+   /* 34 */
+@@ -188,7 +188,7 @@
+   USB_DESC_TYPE_ENDPOINT,                             /* bDescriptorType: */
+   CUSTOM_HID_EPOUT_ADDR,                              /* bEndpointAddress: Endpoint Address (OUT) */
+   0x03,                                               /* bmAttributes: Interrupt endpoint */
+-  LOBYTE(CUSTOM_HID_EPOUT_SIZE),                      /* wMaxPacketSize: 2 Bytes max  */
++  LOBYTE(CUSTOM_HID_EPOUT_SIZE),                      /* OUT 同样必须是 64 字节 */
+   HIBYTE(CUSTOM_HID_EPOUT_SIZE),
+   CUSTOM_HID_FS_BINTERVAL,                            /* bInterval: Polling Interval */
+   /* 41 */
+@@ -258,6 +258,8 @@
+     return (uint8_t)USBD_EMEM;
+   }
+ 
++  /* 本项目补充：静态区重用时清零，避免保留上次控制传输状态。 */
++  USBD_memset(hhid, 0, sizeof(*hhid));
+   pdev->pClassDataCmsit[pdev->classId] = (void *)hhid;
+   pdev->pClassData = pdev->pClassDataCmsit[pdev->classId];
+ 
+@@ -403,7 +405,8 @@
+ #endif /* USBD_CUSTOMHID_CTRL_REQ_COMPLETE_CALLBACK_ENABLED */
+ #ifndef USBD_CUSTOMHID_EP0_OUT_PREPARE_RECEIVE_DISABLED
+ 
+-          if (req->wLength > USBD_CUSTOMHID_OUTREPORT_BUF_SIZE)
++          /* 本项目只接受完整 Output，编号为 0；短报告不能混入旧尾部。 */
++          if (req->wLength != USBD_CUSTOMHID_OUTREPORT_BUF_SIZE || req->wValue != 0x0200U)
+           {
+             /* Stall EP0 */
+             USBD_CtlError(pdev, req);
+@@ -580,14 +583,17 @@
+     if (hhid->state == CUSTOM_HID_IDLE)
+     {
+       hhid->state = CUSTOM_HID_BUSY;
+-      (void)USBD_LL_Transmit(pdev, CUSTOMHIDInEpAdd, report, len);
++      /* 底层接受后才算成功；失败恢复 IDLE，允许应用队列重试。 */
++      uint8_t result = USBD_LL_Transmit(pdev, CUSTOMHIDInEpAdd, report, len);
++      if (result != USBD_OK) { hhid->state = CUSTOM_HID_IDLE; }
++      return result;
+     }
+     else
+     {
+       return (uint8_t)USBD_BUSY;
+     }
+   }
+-  return (uint8_t)USBD_OK;
++  return (uint8_t)USBD_FAIL; /* 未配置不能误报发送成功。 */
+ }
+ #ifndef USE_USBD_COMPOSITE
+ /**
+@@ -684,6 +690,8 @@
+   */
+ static uint8_t USBD_CUSTOM_HID_DataIn(USBD_HandleTypeDef *pdev, uint8_t epnum)
+ {
++  /* USB 核心在一次 IN 传输完成后调用这里。此刻才能认为发送缓冲可重用。
++   * 上层 usbd_conf.c 随后推进队列，不在这里做 ADC 测量或格式转换。 */
+   UNUSED(epnum);
+ 
+   /* Ensure that the FIFO is empty before a new transfer, this condition could
+@@ -711,6 +719,13 @@
+   }
+ 
+   hhid = (USBD_CUSTOM_HID_HandleTypeDef *)pdev->pClassDataCmsit[pdev->classId];
++
++  /* 本项目报告固定 64 字节；短包丢弃并继续接收，不能读取缓冲中的旧尾部。 */
++  if (USBD_LL_GetRxDataSize(pdev, CUSTOMHIDOutEpAdd) != USBD_CUSTOMHID_OUTREPORT_BUF_SIZE)
++  {
++    USBD_CUSTOM_HID_ReceivePacket(pdev);
++    return (uint8_t)USBD_FAIL;
++  }
+ 
+   /* USB data will be immediately processed, this allow next USB traffic being
+   NAKed till the end of the application processing */
+@@ -773,6 +788,12 @@
+ 
+   if (hhid->IsReportAvailable == 1U)
+   {
++    /* SET_REPORT 声明长度正确，还需核对实际收到的字节数，防止控制短包混入旧尾部。 */
++    if (USBD_LL_GetRxDataSize(pdev, 0U) != USBD_CUSTOMHID_OUTREPORT_BUF_SIZE)
++    {
++      hhid->IsReportAvailable = 0U;
++      return (uint8_t)USBD_FAIL;
++    }
+ #ifdef USBD_CUSTOMHID_REPORT_BUFFER_EVENT_ENABLED
+     ((USBD_CUSTOM_HID_ItfTypeDef *)pdev->pUserData[pdev->classId])->OutEvent(hhid->Report_buf);
+ #else

@@ -1,0 +1,17 @@
+build/
+tmp/
+mx.scratch
+!.settings
+
+# Python cache
+**/__pycache__/
+*.pyc
+*.pyo
+
+# Temporary / unrelated Office files
+~$*
+AI_Practice_Assignment_中英文对照详解.docx
+
+# Altium Designer auto-history & logs
+hardware/**/History/
+hardware/**/Project Logs for */

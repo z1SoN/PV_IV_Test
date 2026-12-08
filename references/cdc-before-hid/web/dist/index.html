@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="ADS1115 USB FS 本机采集数据中心：实时电压、曲线与本地记录。">
+  <title>ADS1115 · 数据中心</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="./"><img src="./mark.svg" width="36" height="36" alt=""><span>FIELDNOTE<small>测量与数据</small></span></a>
+    <div class="nav-label">工作空间</div>
+    <a class="nav-item active" href="#overview"><span>◫</span> 实时监测 <b>LIVE</b></a>
+    <button class="nav-item" id="historyNav"><span>◷</span> 采集记录 <i id="historyCount">0</i></button>
+    <button class="nav-item" id="helpNav"><span>⌘</span> 连接指南</button>
+    <div class="sidebar-device"><div class="tiny-label">当前项目</div><strong>ADS1115 Test</strong><p>STM32F407 · 4 通道电压采集</p><div class="chip">USB FULL SPEED</div></div>
+    <div class="privacy"><span>⌂</span><div>数据留在本机<small>保存在此浏览器 · 无云端上传</small></div></div>
+    <div class="sidebar-foot">FIELDNOTE / LOCAL LAB <span>v1.0</span></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><div class="breadcrumb">工作空间 <span>/</span> ADS1115 <span>/</span> <strong>实时监测</strong></div><div class="local-badge"><span></span> 本机模式</div></header>
+    <main id="overview">
+      <div class="page-heading"><div><div class="eyebrow">ACQUISITION WORKSPACE</div><h1>把每一次测量，记录清楚<span>。</span></h1><p>连接设备，观察四通道信号，让采集数据在这里汇集。</p></div><button class="button primary" id="connect"><span>⌁</span> 连接 USB 设备</button></div>
+      <section class="connection panel" aria-label="设备连接状态"><div class="connection-main"><span id="statusDot" class="status-dot"></span><div><strong id="connectionTitle">等待连接设备</strong><p id="connectionDetail">将 STM32 USB FS 接口连接电脑，然后选择对应的串口。</p></div></div><div class="connection-meta"><span>STM32F407</span><span>I²C 400 kHz</span><span>ADC 860 SPS</span><button id="demo" class="text-button">试用演示 ↗</button></div></section>
+      <div id="notice" class="notice" role="status" hidden></div>
+      <section class="panel config-panel" aria-label="测量输入配置">
+        <div class="section-heading"><div><h2>测量输入配置</h2><p>每项依次切换 MUX 测量；多项共享采样率，关闭其他项可提高单项速度。</p></div><span class="tag">±4.096 V · ADC 860 SPS</span></div>
+        <div class="config-fields" id="configFields"></div>
+        <div class="config-footer"><p id="configStatus" role="status">连接新版固件后可配置；演示模式可试用。</p><div class="config-actions"><button class="text-button" id="defaultConfig" disabled>默认四路单端</button><button class="button secondary" id="readConfig" disabled>读取设备配置</button><button class="button primary" id="applyConfig" disabled>应用配置</button></div></div>
+        <p class="config-hint">原生差分：AIN0−AIN1、AIN0−AIN3、AIN1−AIN3、AIN2−AIN3。各输入脚须保持在 GND～VDD；各项顺序采样；860 SPS 为 ADC 转换率，实际速度低于该值。</p>
+      </section>
+      <section class="channel-grid" aria-label="通道实时电压" id="channelCards"></section>
+      <div class="content-grid">
+        <section class="panel chart-panel">
+          <div class="section-heading"><div><h2>信号趋势 <span class="live-label" id="chartMode">等待数据</span></h2><p>测量 M1～M4 / V · 图例显示最新输入配置</p></div><div class="chart-tools"><label class="sr-only" for="window">显示时间范围</label><select id="window"><option value="10">最近 10 秒</option><option value="30" selected>最近 30 秒</option><option value="60">最近 1 分钟</option><option value="120">最近 2 分钟</option></select><button class="icon-button" id="pause" disabled title="暂停记录，实时显示继续">Ⅱ 暂停记录</button></div></div>
+          <div class="legend" id="legend"></div>
+          <div class="chart-wrap"><canvas id="chart" aria-label="四通道电压随时间变化曲线" role="img"></canvas><div class="chart-empty" id="chartEmpty"><div class="empty-wave">∿</div><strong>信号将从这里开始</strong><p>连接 USB 设备开始接收，或试用演示数据。</p></div></div>
+          <div class="chart-footer"><span><i class="small-dot"></i><span id="sampleRate">0.0</span> 帧/秒 <em>接收速率</em></span><span id="chartRange">等待首帧数据</span></div>
+        </section>
+        <aside class="panel session-panel"><div class="section-heading"><h2>本次采集</h2><span class="tag" id="sourceTag">未开始</span></div><div class="session-time" id="duration">00:00:00</div><div class="tiny-label">记录时长</div><div class="session-stats"><div><span>已保存帧数</span><strong id="savedCount">0</strong></div><div><span>采集异常帧</span><strong id="errorCount">0</strong></div><div><span>序号缺口</span><strong id="missingCount">0</strong></div><div><span>无效数据行</span><strong id="invalidCount">0</strong></div></div><div class="storage-note"><span class="small-dot"></span><span id="storageStatus">正在准备本地存储…</span></div><button class="button secondary full" id="export" disabled>↓ 导出 CSV 数据</button><button class="text-button full" id="history">查看采集记录 →</button></aside>
+      </div>
+      <section class="panel table-panel"><div class="section-heading"><div><h2>数据流 <span class="count-badge" id="rowCount">0</span></h2><p>最新 50 帧 · 显示约 10 Hz 刷新 · 数据逐帧保存</p></div><div class="table-live" id="tableState">尚未接收</div></div><div class="table-scroll"><table><thead><tr><th>接收时间</th><th>序号</th><th>设备时间 / ms</th><th><i class="ch-dot c0"></i>M1 / V</th><th><i class="ch-dot c1"></i>M2 / V</th><th><i class="ch-dot c2"></i>M3 / V</th><th><i class="ch-dot c3"></i>M4 / V</th><th>本帧输入配置</th><th>状态</th></tr></thead><tbody id="rows"><tr><td colspan="9" class="empty-cell">连接设备后，采集数据会自动出现在这里。</td></tr></tbody></table></div></section>
+      <footer class="page-footer"><span>ADS1115 · 16-bit ADC · USB CDC</span><span>本地采集，本地保存。<button class="text-button" id="footerHelp">查看接线与协议 ↗</button></span></footer>
+    </main>
+  </div>
+  <dialog id="historyDialog"><div class="dialog-head"><div><div class="eyebrow">LOCAL ARCHIVE</div><h2>采集记录</h2></div><button class="icon-button" data-close="historyDialog" aria-label="关闭">✕</button></div><p class="dialog-intro">记录保存在当前浏览器。演示数据与真实采集分开标识。</p><div id="sessionList"></div></dialog>
+  <dialog id="helpDialog"><div class="dialog-head"><div><div class="eyebrow">GET CONNECTED</div><h2>连接你的采集设备</h2></div><button class="icon-button" data-close="helpDialog" aria-label="关闭">✕</button></div><ol class="help-steps"><li><strong>烧录本工程的 CDC 固件</strong><p>设备 USB FS 使用 PA11 / D−、PA12 / D+。连接板上的 MCU USB 数据口；ST-Link 接口仅用于调试，不能代替它。</p></li><li><strong>启动本地页面</strong><p>双击项目中的“启动数据中心.cmd”，在桌面版 Edge 或 Chrome 打开 http://127.0.0.1:8765。请保持启动窗口运行。</p></li><li><strong>选择设备串口</strong><p>点击“连接 USB 设备”，选择 ADS1115 Data Center / STM32 Virtual COM Port。关闭占用此串口的其他调试软件。</p></li><li><strong>观察并导出</strong><p>连接后自动创建真实采集记录。暂停记录时仍显示实时数据；断开后可从采集记录回看或导出 CSV。清除浏览器网站数据会删除本地记录，请及时导出。</p></li></ol><div class="protocol-note">上传协议：ADS1115 v2 · 换行分帧 · 每帧保存输入配置<br>在“测量输入配置”选择单端、原生差分或关闭，再点击“应用配置”。收到设备确认后生效；配置在复位后恢复默认。旧版 v1 固件可接收数据，无法下发配置。</div></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

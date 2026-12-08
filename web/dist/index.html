@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>设备调试 · ADS1115 Studio</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./debug.css">
+  <link rel="stylesheet" href="./scan.css">
+  <script type="module" src="./workspace.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="./"><img src="./mark.svg" width="36" height="36" alt=""><span><strong>ADS1115 Studio</strong><small>精密仪器工作台</small></span></a>
+    <nav class="sidebar-nav" aria-label="工作空间页面">
+      <a class="nav-item active" href="./" aria-current="page">
+        <span class="nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3.5 5.5h5M12.5 5.5h4M3.5 10h9M16.5 10h0M3.5 14.5h3M10.5 14.5h6"/>
+            <circle cx="10.5" cy="5.5" r="2"/>
+            <circle cx="14.5" cy="10" r="2"/>
+            <circle cx="8.5" cy="14.5" r="2"/>
+          </svg>
+        </span>
+        <span class="nav-text">设备调试</span>
+      </a>
+      <a class="nav-item" href="./scan.html">
+        <span class="nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3.5 4v12.5H16.5"/>
+            <path d="M5.5 13.5c2.2 0 3.2-6.5 5.5-6.5s2.8 4 5 4"/>
+            <circle cx="11" cy="7" r="1.5" fill="currentColor" stroke="none"/>
+          </svg>
+        </span>
+        <span class="nav-text">负载扫描</span>
+      </a>
+    </nav>
+    <div class="sidebar-device"><strong>ADS1115 Test</strong><small>STM32F411 · WebHID</small></div>
+    <button type="button" class="button primary workspace-usb" id="connect" aria-label="连接 USB 设备" title="连接 USB 设备">
+      <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M7.5 3.5v3.5m5-3.5v3.5M6 7h8v2.8a4 4 0 0 1-8 0V7zm4 6.8V17"/>
+      </svg>
+      <span class="usb-label">连接 USB 设备</span>
+    </button>
+  </aside>
+
+  <div class="workspace">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="breadcrumb">ADS1115 <span aria-hidden="true">/</span> <strong>设备调试</strong></div>
+        <section class="connection" aria-label="设备连接状态">
+          <div class="connection-main"><span id="statusDot" class="status-dot" aria-hidden="true"></span><div><strong id="connectionTitle">等待连接设备</strong><p id="connectionDetail">选择 ADS1115 Custom HID。</p></div></div>
+          <span class="tag" id="sampleStatus">尚无采样</span>
+        </section>
+      </div>
+    </header>
+    <main class="debug-page">
+      <nav class="page-tabs" aria-label="页面切换"><a class="active" href="./" aria-current="page">设备调试</a><a href="./scan.html">负载扫描</a></nav>
+      <div class="page-heading">
+        <div><h1>读数与控制</h1><p>实时采样趋势与 DAC8560 / PA9 运放 EN 同屏联动</p></div>
+      </div>
+      <div id="notice" class="notice" role="status" hidden></div>
+
+      <!-- Row 1: Bento Hero (Left Unified Telemetry + Right Docked Quick Controls) -->
+      <div class="debug-hero-bento">
+        <section class="panel telemetry-hero trend-panel" aria-label="实时数据图">
+          <div class="debug-metrics" aria-label="换算读数">
+            <article class="metric">
+              <div class="metric-heading"><h2>输入电压</h2><span class="metric-source">AIN2</span></div>
+              <div class="metric-reading"><strong id="inputVoltage">—</strong><em>V</em></div>
+              <small>AIN2 × 4 · 分压 3k/1k</small>
+            </article>
+            <article class="metric metric-current">
+              <div class="metric-heading"><h2>负载电流</h2><span class="metric-source">AIN0−AIN1</span></div>
+              <div class="metric-reading"><strong id="loadCurrent">—</strong><em>mA</em></div>
+              <small>差分电压 ÷ 0.1 Ω</small>
+            </article>
+            <article class="metric metric-power">
+              <div class="metric-heading"><h2>输入功率</h2><span class="metric-source">V × I</span></div>
+              <div class="metric-reading"><strong id="inputPower">—</strong><em>mW</em></div>
+              <small>输入电压 × 负载电流</small>
+            </article>
+            <article class="metric">
+              <div class="metric-heading"><h2>AIN3 电压</h2><span class="metric-source">NTC</span></div>
+              <div class="metric-reading"><strong id="ain3Voltage">—</strong><em>V</em></div>
+              <small>NTC 通道原始电压</small>
+            </article>
+          </div>
+
+          <div class="trend-body">
+            <div class="section-heading">
+              <div><h2>实时趋势 <span class="tag live-label" id="trendMode">等待数据</span></h2><p>ADC 电压和换算读数随时间变化</p></div>
+              <div class="trend-tools">
+                <label class="sr-only" for="trendView">曲线内容</label><select id="trendView"><option value="adc">三路 ADC 电压</option><option value="voltage">输入电压 / V</option><option value="current">负载电流 / mA</option><option value="power">输入功率 / mW</option></select>
+                <label class="sr-only" for="trendWindow">显示时间范围</label><select id="trendWindow"><option value="10">最近 10 秒</option><option value="30" selected>最近 30 秒</option><option value="60">最近 1 分钟</option><option value="120">最近 2 分钟</option></select>
+                <button class="button secondary" id="trendPause" aria-pressed="false">暂停曲线</button><button class="button secondary" id="trendClear">清空曲线</button>
+              </div>
+            </div>
+            <div class="trend-screen">
+              <div class="legend" id="trendLegend"></div>
+              <div class="chart-wrap"><canvas id="trendChart" role="img" aria-label="实时数据曲线"></canvas><div class="chart-empty" id="trendEmpty"><div><strong>等待实时数据</strong><p>连接 USB 设备后开始绘制。</p></div></div></div>
+              <div class="chart-footer"><span><span id="trendCount">0</span> 帧 · 最多保留 6000 帧</span><span id="trendRange">等待首帧数据</span></div>
+            </div>
+            <p class="debug-hint">横轴为网页接收时间，异常或中断处自动断开。暂停与清空仅影响图表，读数与控制保持实时。</p>
+          </div>
+        </section>
+
+        <div class="debug-controls">
+          <section class="panel debug-panel" aria-label="DAC 输出控制">
+            <div class="section-heading"><div><h2>DAC 输出</h2><p>DAC8560 · 标称 2.5 V 基准</p></div><span class="tag">SPI1</span></div>
+            <div class="control-reading"><strong id="dacOutput">—</strong><span>V</span><small id="dacCode">码值未知</small></div>
+            <div class="dac-slider-row"><span>0 V</span><input id="dacSlider" class="ice-slider" type="range" min="0" max="2.5" step="0.01" value="0" aria-label="快速调节 DAC 目标电压" disabled><span>2.5 V</span></div>
+            <div class="debug-input"><label for="dacVoltage">目标电压 / V</label><input id="dacVoltage" type="number" min="0" max="2.5" step="0.00001" value="0" inputmode="decimal"><button class="button primary" id="dacApply" disabled>设置输出</button></div>
+            <div class="debug-actions"><button class="button secondary" id="dacZero" disabled>DAC 归零</button><button class="button secondary" id="dacRead" disabled>读取设定</button></div>
+            <p id="dacStatus" class="control-status" role="status">等待设备回复。</p>
+            <p class="debug-hint">显示设备已确认码值与理论电压，设置 DAC 不会自动改写 EN。</p>
+          </section>
+
+          <section class="panel debug-panel" aria-label="运放 EN 控制">
+            <div class="section-heading"><div><h2>运放 EN</h2><p>PA9 · 推挽输出 · 上电默认 0</p></div><span class="tag">0 使能 / 1 关断</span></div>
+            <div class="control-reading"><strong id="enOutput">—</strong><span id="enLabel">状态未知</span></div>
+            <p id="enReadback" class="en-readback">输出寄存器 — · 引脚读回 —</p>
+            <div class="debug-actions"><button class="button primary" id="enEnable" disabled>输出 0 · 使能</button><button class="button secondary shutdown" id="enDisable" disabled>输出 1 · 关断</button><button class="button secondary" id="enRead" disabled>读取状态</button></div>
+            <p id="enStatus" class="control-status" role="status">等待设备回复。</p>
+            <p class="debug-hint">连接仅读取状态，断开保留电平，MCU 复位后回到 0。引脚读回仅确认 PA9 电平。</p>
+          </section>
+        </div>
+      </div>
+
+      <!-- Row 2: Waveform Generator Studio -->
+      <section class="panel debug-panel" aria-label="负载波形发生器">
+        <div class="section-heading"><div><h2>负载波形发生器</h2><p>用 DAC 驱动负载变化，观察被测电源动态响应</p></div><span class="tag" id="waveCapability">接口未确认</span></div>
+        <div class="wave-presets" aria-label="常用电源测试波形"><button class="button secondary" data-wave-preset="0">周期阶跃</button><button class="button secondary" data-wave-preset="1">单次脉冲</button><button class="button secondary" data-wave-preset="2">三角波</button><button class="button secondary" data-wave-preset="3">上升斜坡</button><button class="button secondary" data-wave-preset="4">下降斜坡</button><button class="button secondary" data-wave-preset="5">正弦波</button><button class="button secondary" data-wave-preset="6">梯形波</button></div>
+        <div class="wave-layout"><div>
+          <div class="wave-fields">
+            <label>波形<select id="waveShape"><option value="0">方波 / 周期阶跃</option><option value="1">单次脉冲</option><option value="2">三角波</option><option value="3">上升锯齿 / 斜坡</option><option value="4">下降锯齿 / 斜坡</option><option value="5">正弦波</option><option value="6">梯形波</option></select></label>
+            <label><span id="waveLowLabel">低电平 / V</span><input id="waveLow" type="number" min="0" max="1.5" step="any" value="0"></label>
+            <label><span id="waveHighLabel">高电平 / V</span><input id="waveHigh" type="number" min="0" max="1.5" step="any" value="0.05"></label>
+            <label>频率 / Hz<input id="waveFrequency" type="number" min="0.0166666667" max="100" step="any" value="1"></label>
+            <label><span id="waveDutyLabel">高电平占空比 / %</span><input id="waveDuty" type="number" min="1" max="99" step="1" value="50"></label>
+            <label>周期数 / 0 为连续<input id="waveCycles" type="number" min="0" max="65535" step="1" value="0"></label>
+            <label hidden>单边沿时长 / ms<input id="waveEdge" type="number" min="1" max="10000" step="1" value="10"></label>
+            <label hidden>脉冲延迟 / ms<input id="waveDelay" type="number" min="2" max="59998" step="1" value="900"></label>
+            <label hidden>脉冲宽度 / ms<input id="waveWidth" type="number" min="2" max="59998" step="1" value="100"></label>
+            <label hidden>单程时长 / ms<input id="waveDuration" type="number" min="100" max="60000" step="1" value="1000"></label>
+          </div>
+        </div><div class="wave-preview"><span>设定波形预览 · 理论 DAC 电压</span><canvas id="wavePreview" role="img" aria-label="设定波形预览，不是实测波形"></canvas><p id="wavePlan"></p></div></div>
+        <div class="debug-actions"><button class="button primary" id="waveStart" disabled>开始输出</button><button class="button secondary shutdown" id="waveStop" disabled>停止并归零</button><button class="button secondary" id="waveRead" disabled>读取状态</button><span class="wave-count">已完成 <b id="waveCompleted">—</b> 个周期</span></div>
+        <p id="waveStatus" class="control-status" role="status">等待连接后读取波形接口。</p><p id="waveApplied" class="debug-hint">尚未启动波形。</p>
+        <p class="debug-hint" id="waveOptionHint">方波：频率、占空比和周期数决定重复阶跃。</p>
+        <details class="disclosure wave-notes">
+          <summary>参数范围与测量说明</summary>
+          <p class="debug-hint">停止、完成或设备故障后请求 DAC 归零，EN 保持手动电平。波形运行时不可手动设置 DAC 或进行负载扫描。</p>
+          <p class="debug-hint">输出范围 0～1.5 V，MCU 按 1 ms 步进输出。方波和梯形波最高 100 Hz，三角和正弦最高 10 Hz，斜坡单程时长 100～60000 ms。单次脉冲的延迟和宽度至少 2 ms，总时长 10～60000 ms。</p>
+          <p class="debug-hint">实际负载电流见上方读数。实时图来自 ADS1115 顺序采样，观察快速阶跃的过冲、振铃和恢复时间请使用示波器。</p>
+        </details>
+      </section>
+
+      <!-- Row 3: 2-Column Diagnostics Bento -->
+      <div class="debug-bottom-bento">
+        <section class="panel debug-panel" aria-label="固定测量接法">
+          <div class="section-heading"><div><h2>ADC 原始数据与数值换算</h2><p>固定测量接法 · ±4.096 V · 三项依次采样</p></div><span class="tag" id="frameInfo">等待采样</span></div>
+          <div class="table-scroll debug-table-wrap"><table class="debug-table"><thead><tr><th>输入</th><th>原始码值</th><th>微伏 / µV</th><th>电压 / V</th><th>换算关系</th></tr></thead><tbody>
+            <tr id="column0"><th>AIN0 (+) − AIN1 (−)</th><td id="raw0">—</td><td id="uv0">—</td><td id="volts0">—</td><td>I = V差分 / 0.1 Ω</td></tr>
+            <tr id="column1"><th>AIN2 − GND</th><td id="raw1">—</td><td id="uv1">—</td><td id="volts1">—</td><td>V输入 = VAIN2 × 4</td></tr>
+            <tr id="column2"><th>AIN3 − GND</th><td id="raw2">—</td><td id="uv2">—</td><td id="volts2">—</td><td>仅显示电压</td></tr>
+          </tbody></table></div>
+          <p class="debug-hint">保留差分读数正负号。异常、缺失或超过 2 秒未更新时相关读数显示为 —。</p>
+        </section>
+
+        <section class="panel debug-panel">
+          <div class="section-heading"><div><h2>指令与设备回复</h2><p>当前连接最近 40 条交互记录</p></div><button class="text-button" id="clearLog">清空显示</button></div>
+          <pre id="commandLog" class="command-log" aria-live="polite">尚无指令</pre>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

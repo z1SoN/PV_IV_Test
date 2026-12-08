@@ -1,0 +1,82 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "stlinkgdbtarget",
+            "request": "launch",
+            "name": "STM32: 下载并运行（USB测试）",
+            "cwd": "${workspaceFolder}",
+            "preLaunchTask": "STM32: Build firmware",
+            "preBuild": "",
+            "runEntry": "",
+            "liveWatch": {
+                "enabled": false
+            },
+            "serverPort": "61234",
+            "serverSerialNumber": "37FF71064E5734363D971243",
+            "imagesAndSymbols": [
+                {
+                    "imageFileName": "${workspaceFolder}/build/Debug/ADS1115_TestProject.elf"
+                }
+            ],
+            "serverReset": "Software system reset",
+            "serverInterface": "SWD",
+            "serverInterfaceFrequency": "1000",
+            "serverVerify": true,
+            "serverIncrementalFlashing": false,
+            "serverSemihosting": {
+                "enabled": false
+            },
+            "serverRtos": {
+                "enabled": false
+            },
+            "automaticallyKillServer": true,
+            "preRunCommands": [
+                "monitor reset"
+            ],
+            "quickReset": [
+                "monitor reset",
+                "continue"
+            ]
+        },
+        {
+            "type": "stlinkgdbtarget",
+            "request": "launch",
+            "name": "STM32: 下载并调试（停在 main）",
+            "cwd": "${workspaceFolder}",
+            "preLaunchTask": "STM32: Build firmware",
+            "preBuild": "",
+            "runEntry": "main",
+            "liveWatch": {
+                "enabled": false
+            },
+            "serverPort": "61234",
+            "serverSerialNumber": "37FF71064E5734363D971243",
+            "imagesAndSymbols": [
+                {
+                    "imageFileName": "${workspaceFolder}/build/Debug/ADS1115_TestProject.elf"
+                }
+            ],
+            "serverReset": "Software system reset",
+            "serverInterface": "SWD",
+            "serverInterfaceFrequency": "1000",
+            "serverVerify": true,
+            "serverIncrementalFlashing": false,
+            "serverSemihosting": {
+                "enabled": false
+            },
+            "serverRtos": {
+                "enabled": false
+            },
+            "automaticallyKillServer": true,
+            "preRunCommands": [
+                "monitor reset"
+            ],
+            "quickReset": [
+                "monitor reset",
+                "tbreak main",
+                "continue"
+            ]
+        }
+    ]
+}

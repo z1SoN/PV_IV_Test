@@ -1,0 +1,44 @@
+{
+  "repository": "https://github.com/TexasInstruments/precision-adc-examples",
+  "tiProductPage": "https://www.ti.com/product/ADS1115",
+  "commit": "f8b24dd838da6f82fdff6428bbefd12ce93e8bd3",
+  "commitDate": "2026-09-30T17:03:37Z",
+  "downloadedAtUtc": "2026-10-26T19:29:34.6914584Z",
+  "files": [
+    {
+      "file": "README.md",
+      "url": "https://raw.githubusercontent.com/TexasInstruments/precision-adc-examples/f8b24dd838da6f82fdff6428bbefd12ce93e8bd3/devices/ads1115/README.md",
+      "sha256": "AAA7D9A722CDFFBD17E71625965DA056692CB36A2D6A26A7DEB9DF60CDAC39E1"
+    },
+    {
+      "file": "ads1115.c",
+      "url": "https://raw.githubusercontent.com/TexasInstruments/precision-adc-examples/f8b24dd838da6f82fdff6428bbefd12ce93e8bd3/devices/ads1115/ads1115.c",
+      "sha256": "F82188F9B5B8E99B751E20CF99FCEEE55601198C31CF3E58DFB55E7838DAE6E1"
+    },
+    {
+      "file": "ads1115.h",
+      "url": "https://raw.githubusercontent.com/TexasInstruments/precision-adc-examples/f8b24dd838da6f82fdff6428bbefd12ce93e8bd3/devices/ads1115/ads1115.h",
+      "sha256": "5C14E7F5361563E15A132676E7A7010A9EAF09F6B8EB7EA22F8D53C988B2B17D"
+    },
+    {
+      "file": "hal.c",
+      "url": "https://raw.githubusercontent.com/TexasInstruments/precision-adc-examples/f8b24dd838da6f82fdff6428bbefd12ce93e8bd3/devices/ads1115/hal.c",
+      "sha256": "4B74DC76485468BA6A9FBC2CB3CE291B5B6FD219DEAE22AADA96B2D6A8AF9632"
+    },
+    {
+      "file": "hal.h",
+      "url": "https://raw.githubusercontent.com/TexasInstruments/precision-adc-examples/f8b24dd838da6f82fdff6428bbefd12ce93e8bd3/devices/ads1115/hal.h",
+      "sha256": "3D912C412A4C28749A3B61C063158104C4653AC8196683EAC377870233D0EB41"
+    },
+    {
+      "file": "LICENSE",
+      "url": "https://raw.githubusercontent.com/TexasInstruments/precision-adc-examples/f8b24dd838da6f82fdff6428bbefd12ce93e8bd3/LICENSE",
+      "sha256": "DD4231EB88427F53D412A73930D479465B2906CCC13CD0803467FDA3A7758E9B"
+    },
+    {
+      "file": "repository-README.md",
+      "url": "https://raw.githubusercontent.com/TexasInstruments/precision-adc-examples/f8b24dd838da6f82fdff6428bbefd12ce93e8bd3/README.md",
+      "sha256": "062A5F1BB436996F79929A94572A84A5E171F346632C0D3643DF9107BEE114C2"
+    }
+  ]
+}

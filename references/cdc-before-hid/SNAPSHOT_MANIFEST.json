@@ -1,0 +1,218 @@
+[
+  {
+    "path": ".vscode/c_cpp_properties.json",
+    "sha256": "1d40a921a6f28b9ac3dfcd2613d0a666dd3d9a9a7f6f626028132db735fe020f"
+  },
+  {
+    "path": ".vscode/launch.json",
+    "sha256": "0893b06090645c6b2c6a8a0fed1def53c732b4eccf809e86df032b8e50ed3b77"
+  },
+  {
+    "path": ".vscode/settings.json",
+    "sha256": "a494670c79d01237b7a7262eb21af63dc4263ab5088c65cade9b962948c6e7d4"
+  },
+  {
+    "path": ".vscode/tasks.json",
+    "sha256": "b11b1e4006f4ee2d4c5d33d48fbd4fcb8f6f3bbcb227cafa194adeee5e510a56"
+  },
+  {
+    "path": "ADS1115_TestProject.ioc",
+    "sha256": "dd81e3e1ddfda5c50678f9a614d6bbb33e7a4b2c3f3c8165ca7411c0ffcf3192"
+  },
+  {
+    "path": "build/Debug/ADS1115_TestProject.elf",
+    "sha256": "094516634374183ab2ada88f10fe90ad363f7cdeaee86e73d58fdc29492cd6f7"
+  },
+  {
+    "path": "build/Debug/ADS1115_TestProject.map",
+    "sha256": "cce6dbb345f2193bed7e4ba603ac3922c2b098aebb6478a4c35171e0de903076"
+  },
+  {
+    "path": "cmake/stm32cubemx/CMakeLists.txt",
+    "sha256": "72d93c216f2877182ff7195a6d79dff308e66642a3cfa9394d12c66adbbe884f"
+  },
+  {
+    "path": "CMakeLists.txt",
+    "sha256": "bc321e40147aa235f1870eb20eab93ab98b9da839fd71d56b59ab13a9683302e"
+  },
+  {
+    "path": "Core/Inc/ads1115.h",
+    "sha256": "8a4d65676d09e348e1a1c3ab5020501cd4e2a949c3884dfb9910f9fa13599815"
+  },
+  {
+    "path": "Core/Inc/ads1115_stm32.h",
+    "sha256": "55fe227c73088fba3b124b59e8a354e3d12c233a10e346c1aa46b6bfebd58703"
+  },
+  {
+    "path": "Core/Inc/main.h",
+    "sha256": "e07a43ebc634ce451e2f80884378d112e048e06235fb49fdc2d9a2b5057d28c5"
+  },
+  {
+    "path": "Core/Inc/measurement_control.h",
+    "sha256": "13fa1e05377b737ad582f382dbbea3f1cc7ff7b8515ff464e3f0a164ead84d85"
+  },
+  {
+    "path": "Core/Inc/stm32f4xx_hal_conf.h",
+    "sha256": "9bf2b8f452a35568808abf3c800db51579af7896e5d8fbb32175f0749780bd81"
+  },
+  {
+    "path": "Core/Inc/stm32f4xx_it.h",
+    "sha256": "f6a04efd3fb3de233e725be4dc0cd377f08b14dae0b243e9ec3d6d8ddf6e16ba"
+  },
+  {
+    "path": "Core/Inc/usb_telemetry.h",
+    "sha256": "74da7bb33c6f69baea2035f5c4bc251fb24c471909f9959026af4f37a12f787f"
+  },
+  {
+    "path": "Core/Src/ads1115.c",
+    "sha256": "0b903d89f70fc3b595a38cb7d15755b5c561ae9b1373e035de73d61367f1fcaa"
+  },
+  {
+    "path": "Core/Src/ads1115_stm32.c",
+    "sha256": "a0d081ddfa795e3d739a8d69c058bd66beded2c66d16b8f8f7364e9e29ba5b08"
+  },
+  {
+    "path": "Core/Src/main.c",
+    "sha256": "e3a188272828e1b08680a81292a0f051a87c7c49ea1b65cc51f118e40cbe30bb"
+  },
+  {
+    "path": "Core/Src/measurement_control.c",
+    "sha256": "376001966dad620f5131c13fdd1ccd4e4904c41b2196c871f3bb913aad90e29f"
+  },
+  {
+    "path": "Core/Src/stm32f4xx_hal_msp.c",
+    "sha256": "180704d15b70c0d906bb3d662ed41efc69c07c9d8ac144e562d41b8e42b6c7a6"
+  },
+  {
+    "path": "Core/Src/stm32f4xx_it.c",
+    "sha256": "53d7d9fa7f5168415e5cd9534ad3e9eb031737b490d86cdc04f93cab64fb9e0c"
+  },
+  {
+    "path": "Core/Src/syscalls.c",
+    "sha256": "03c06c72eafb44b499814cf9234aba57dd830f345d9b8779b5d7090e78517600"
+  },
+  {
+    "path": "Core/Src/sysmem.c",
+    "sha256": "ad20f7b1fa1e7c73330727747222cf2ffa3245ebf035230ee9a157545e79df95"
+  },
+  {
+    "path": "Core/Src/system_stm32f4xx.c",
+    "sha256": "ea7e40844c227a5afd9d98ae80b66804477aa9b4137d77fa810ee9b7e96700f6"
+  },
+  {
+    "path": "Core/Src/usb_telemetry.c",
+    "sha256": "1cd84e6da2bc658e20e0137b6e893c772734abecacee0acfe4f551da63be8eb2"
+  },
+  {
+    "path": "EWARM/ADS1115_TestProject.ewp",
+    "sha256": "3feac34fcbcdf92704350f87faeaf8a9c1b1326b0292e23caba97a8b714bb838"
+  },
+  {
+    "path": "README_ADS1115.md",
+    "sha256": "efce630da4677d834c1616f8b3ea8e86a1fe0203a164ab4d0b660d25b390207f"
+  },
+  {
+    "path": "README_ADS1115_PORTING.md",
+    "sha256": "94641518f440f0dcdf45f376cb50553598aa5040d3570e4312b9b6ccf03c4ac4"
+  },
+  {
+    "path": "README_C_BEGINNER_CN.md",
+    "sha256": "1d74023ad28bd1c909ded2f96e4d63b9010eae234e6ab3e9074d6438be7c183f"
+  },
+  {
+    "path": "README_IMPLEMENTATION_CN.md",
+    "sha256": "b04990a8fa4caa7502b09b0f5efcead281ef46421d1e104655aa3cb3c88e10fc"
+  },
+  {
+    "path": "README_USB_DATA_CENTER.md",
+    "sha256": "66da3714ce06e6421b94287decb9cae1e40d732bd22a29ea974f1eef59e37a00"
+  },
+  {
+    "path": "README_VSCODE_DEBUG.md",
+    "sha256": "c71ed6c739c87d9f1dec8d06634ae795021036ed524fc2f787a09939983f356c"
+  },
+  {
+    "path": "tools/test_channel_config.ps1",
+    "sha256": "4b5e506fa4be14d2e2cac7a1c9c643ac10be146a77e6a080fdcfd7d63469a8ae"
+  },
+  {
+    "path": "tools/verify_compile.ps1",
+    "sha256": "5e70e40faa365e119e7709ba0d175535939733cd625e18d1dcb844704ecd9bc1"
+  },
+  {
+    "path": "USB_DEVICE/App/usb_device.c",
+    "sha256": "6d4ae8b7b40e3b170c3bc48f79ddbbda4ed747916087e0558930cee5ab62e636"
+  },
+  {
+    "path": "USB_DEVICE/App/usb_device.h",
+    "sha256": "5da12da5450c1e4344d68beb710e530da7d728c6e831a93442614446f84757b1"
+  },
+  {
+    "path": "USB_DEVICE/App/usbd_cdc_if.c",
+    "sha256": "04f60679e4ba7c54611d8f43e4010d697ebdfbcde2a95a6963f5f9c8e04ba854"
+  },
+  {
+    "path": "USB_DEVICE/App/usbd_cdc_if.h",
+    "sha256": "0a8320aaec4c7fbdecfeaf06e0848991836ca4ca6dc64103dc215d404b4585ad"
+  },
+  {
+    "path": "USB_DEVICE/App/usbd_desc.c",
+    "sha256": "97ba18339feec643ec4959fc2acabb97e226e1d6e36416089b2d1059794cee15"
+  },
+  {
+    "path": "USB_DEVICE/App/usbd_desc.h",
+    "sha256": "a4fbe168f224d3e2d8091b90df1115301247e1a6e16177bab101ca81aa70172d"
+  },
+  {
+    "path": "USB_DEVICE/Target/usbd_conf.c",
+    "sha256": "b303149bf0a95fcfccc7f906c39a5751c3b509dce7e91c69167f83ca61d2729f"
+  },
+  {
+    "path": "USB_DEVICE/Target/usbd_conf.h",
+    "sha256": "99dcff1bcbf4fbda59073bbc32ec34c61fbf7cbc0456c4f42b568078dee56fdf"
+  },
+  {
+    "path": "web/dist/app.js",
+    "sha256": "6d72f45516464af8706c123a6e13035bd3ed0349649f901755564991bbeb7474"
+  },
+  {
+    "path": "web/dist/index.html",
+    "sha256": "e51e055e4e01d6e08c3e82f28d08de267461ea0dfff9fd7f77c3271915348d27"
+  },
+  {
+    "path": "web/dist/mark.svg",
+    "sha256": "b03bbd74ed878f3ea8fe2990ebe4d301bbe009161d97fafe98856e2b4308f044"
+  },
+  {
+    "path": "web/dist/protocol.js",
+    "sha256": "ce97e43acff04190698842dbbf3b5c2ff486ae32962327d97e4e103ae44bd0ad"
+  },
+  {
+    "path": "web/dist/storage.js",
+    "sha256": "0392f25b5618427488241c41f027e09e14cccec786259955446508cde7f88955"
+  },
+  {
+    "path": "web/dist/style.css",
+    "sha256": "b8fd2b817c850c2d854588fe03daf232851479bd88656a4aefdebf783fb36baf"
+  },
+  {
+    "path": "web/server.mjs",
+    "sha256": "b511e5e5cd3e7ac3404f05511ebbbd72cfffca99a6ee9570bb594ed776cf7f3d"
+  },
+  {
+    "path": "web/tests/protocol.test.mjs",
+    "sha256": "9b800f5201dea4956b35280e12f238b80e1c936dc80a1f2d9ecdda580dbec5f0"
+  },
+  {
+    "path": "web/tests/server.test.mjs",
+    "sha256": "e082e48e434204c3c067479334ad057c3811b9b37543b716b77284269497cb29"
+  },
+  {
+    "path": "tools/build_firmware.ps1",
+    "sha256": "38fddfe790322bc8cbb530bdf6ec861e747810dd0b5ccafb4d88681d8df79730"
+  },
+  {
+    "path": "tools/measure_sample_rate.ps1",
+    "sha256": "ef886b2376da399d23c4bbcc787d136c1e817bc88237dad247ceefcfdf7759a2"
+  }
+]

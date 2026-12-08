@@ -1,0 +1,1 @@
+04b48bdade9742e65d16c58ff49424a35510caa0ed1842b3b789163ec3cb6704  ADS1115_F411_configurable_firmware_and_web.zip

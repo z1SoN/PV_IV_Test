@@ -1,0 +1,23 @@
+{
+  "ti_commit": "f8b24dd838da6f82fdff6428bbefd12ce93e8bd3",
+  "scope": "Static encodings only; no TI driver execution or hardware A/B test",
+  "configurations_checked": 384,
+  "config_mismatches": 0,
+  "default_single_ain0_4v096_860sps": "0xC3E3",
+  "diff_ain2_ain3_4v096_860sps": "0xB3E3",
+  "ti_single_shot_860_predelay_us": 758,
+  "current_single_shot_860_predelay_us": 1076,
+  "reference_hashes_verified": 7,
+  "current_source_hashes": {
+    "Core/Src/ads1115.c": "6ee6471843102d377b7648aa5a2739d2fc98b57ba1aef5286ef8098c7660c311",
+    "Core/Inc/ads1115.h": "26605a1f593782cccf5fe34746b4fda4828d880beeaefd53f041cd26fa559ba3",
+    "Core/Src/main.c": "0ae2a789bd6b8b29f9eebd1d24af0711429c566a8ac72718dae558fdeaac9e7f",
+    "Core/Src/usb_telemetry.c": "5be095569aa5497c64f18c79cb11150bb0f2b50606f79b755fcdd106b29fdf4f"
+  },
+  "canonical_signed_examples": {
+    "0x0000": 0,
+    "0x7FFF": 32767,
+    "0x8000": -32768,
+    "0xFFFF": -1
+  }
+}
